@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Byron Bay Coastal Studio — Guest Welcome Guide</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & EDITORIAL PALETTE
+       Deep Coastal Navy, Crisp White, Warm Sand & Slate
+       Zero-dependency pure CSS
+       ============================================================ */
+    :root {
+      --navy: #14283e;
+      --navy-light: #1f3b5b;
+      --navy-soft: #eef2f6;
+      --sand: #f4eee4;
+      --sand-dark: #e6dccb;
+      --bg: #eae6de;
+      --surface: #ffffff;
+      --text: #1c242b;
+      --text-muted: #5f6c79;
+      --border: #e5dfd5;
+      --accent: #2c6e7f;
+      --success: #1f6f54;
+      --success-bg: #e7f5ef;
+      --danger: #9b3333;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 12px 36px rgba(20, 40, 62, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(180deg, #eae4d9 0%, #e1dbd0 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* Desktop centered phone/editorial frame */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--surface);
+      min-height: 100vh;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 24px 16px 40px;
+      }
+      .app-shell {
+        border-radius: 28px;
+        min-height: calc(100vh - 64px);
+        overflow: hidden;
+        border: 1px solid rgba(20, 40, 62, 0.08);
+      }
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-brand {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #d6cbb8;
+    }
+
+    .btn-qr-top {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-qr-top:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-qr-top:active {
+      transform: scale(0.97);
+    }
+
+    /* ============================================================
+       HERO HEADER
+       ============================================================ */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(44, 110, 127, 0.35), transparent 55%),
+        linear-gradient(160deg, var(--navy) 0%, #0e1e30 100%);
+      color: #ffffff;
+      padding: 28px 22px 26px;
+      position: relative;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #d6cbb8;
+      border: 1px solid rgba(214, 203, 184, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-address {
+      font-size: 13.5px;
+      color: #cfd8e3;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .times-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .time-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #b8c6d6;
+      margin-bottom: 2px;
+    }
+
+    .time-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .host-greeting {
+      background: var(--sand);
+      color: var(--navy);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      border-left: 3px solid var(--accent);
+    }
+
+    .host-greeting strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* Quick Jump Nav Pills */
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 20px;
+      background: #faf8f5;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .quick-nav a:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* ============================================================
+       MAIN CONTENT SECTIONS
+       ============================================================ */
+    main {
+      padding: 8px 20px 36px;
+    }
+
+    section {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    /* 2. INSTANT ESSENTIALS (Wi-Fi + Call Buttons) */
+    .wifi-card {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wifi-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .wifi-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wifi-header h3 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .wifi-header span {
+      font-size: 12px;
+      color: #c2cedb;
+    }
+
+    .wifi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .wifi-field {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .wifi-field label {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b8c6d6;
+      margin-bottom: 2px;
+    }
+
+    .wifi-field .val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      word-break: break-all;
+    }
+
+    .btn-copy {
+      width: 100%;
+      background: var(--sand);
+      color: var(--navy);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-copy:hover {
+      background: #fff;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-contact {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #faf8f5;
+      color: var(--navy);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-contact:hover {
+      background: var(--sand);
+      border-color: var(--sand-dark);
+    }
+
+    .btn-contact .c-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-contact .c-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-contact.emergency .c-label {
+      color: var(--danger);
+    }
+
+    /* 3. STEP-BY-STEP ARRIVAL */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-card {
+      display: flex;
+      gap: 14px;
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .code-pill {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--sand);
+      border: 1px solid var(--sand-dark);
+      color: var(--navy);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* 4. ACCORDION APPLIANCE GUIDES */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .accordion-item.open {
+      border-color: var(--navy);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .accordion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accordion-icon {
+      font-size: 18px;
+      width: 28px;
+      text-align: center;
+    }
+
+    .chevron {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.25s ease;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .accordion-item.open .chevron {
+      transform: rotate(180deg);
+      color: var(--navy);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .accordion-inner {
+      padding: 0 16px 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      border-top: 1px solid #f0ece4;
+      padding-top: 12px;
+    }
+
+    .accordion-inner ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* 5. CURATED LOCAL PICKS */
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: #faf8f5;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .picks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pick-card {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .pick-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .pick-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .pick-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .pick-distance {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--sand);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 6. CHECKOUT CHECKLIST */
+    .rules-box {
+      background: var(--sand);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .rules-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .checklist-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      height: 6px;
+      background: #eae4d9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--navy);
+      margin-top: 1px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      background: var(--success-bg);
+      border-color: #b7dfd0;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--success);
+    }
+
+    .check-text {
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .btn-qr-footer {
+      width: 100%;
+      margin-top: 18px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-qr-footer:hover {
+      background: var(--navy-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 20px 30px;
+      background: #faf8f5;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ============================================================
+       TOAST NOTIFICATION
+       ============================================================ */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ============================================================
+       PRINTABLE QR CARD MODAL
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 30, 48, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: #faf8f5;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+
+    .modal-actions-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions-top span {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .btn-close-modal {
+      background: #e9e4da;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* The framed table-tent card */
+    .qr-card-frame {
+      background: #ffffff;
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .qr-card-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--sand-dark);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .qr-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .qr-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .qr-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .qr-svg-wrap {
+      display: inline-flex;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .qr-wifi-box {
+      background: var(--sand);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--navy);
+      text-align: left;
+      margin-bottom: 10px;
+    }
+
+    .qr-wifi-box div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .qr-wifi-box strong {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .qr-foot-note {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .modal-btn-print {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       PRINT STYLES — Prints ONLY the framed QR table-tent card
+       ============================================================ */
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      .app-shell,
+      .toast,
+      .modal-actions-top,
+      .modal-btn-print {
+        display: none !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        display: flex !important;
+        background: #fff !important;
+        padding: 40px !important;
+      }
+      .modal-box {
+        box-shadow: none !important;
+        background: #fff !important;
+        max-width: 380px !important;
+        margin: 0 auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- Sticky Top Bar -->
+    <div class="topbar">
+      <span class="topbar-brand">Guest Welcome Hub</span>
+      <button type="button" class="btn-qr-top" onclick="openQrModal()" aria-label="Open Printable QR Card">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+          <path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v3"></path>
+        </svg>
+        QR Card
+      </button>
+    </div>
+
+    <!-- 1. HERO HEADER -->
+    <header class="hero">
+      <div class="hero-tag">Digital Guest Guide</div>
+      <h1>Byron Bay Coastal Studio</h1>
+      <div class="hero-address">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        14B Pandanus Lane, Suffolk Park, Byron Bay NSW
+      </div>
+
+      <div class="times-row">
+        <div class="time-box">
+          <div class="time-label">Check-In</div>
+          <div class="time-value">3:00 PM</div>
+        </div>
+        <div class="time-box">
+          <div class="time-label">Check-Out</div>
+          <div class="time-value">10:00 AM</div>
+        </div>
+      </div>
+
+      <div class="host-greeting">
+        <strong>Welcome from Claire &amp; Sam</strong>
+        So glad you made it! Everything you need for a relaxed coastal stay—Wi-Fi, arrival steps, appliance tips, and our favourite local spots—is right here in one tap.
+      </div>
+    </header>
+
+    <!-- Quick Navigation -->
+    <nav class="quick-nav" aria-label="Quick sections">
+      <a href="#essentials">Wi-Fi &amp; Help</a>
+      <a href="#arrival">Check-In</a>
+      <a href="#appliances">Appliances</a>
+      <a href="#local">Local Picks</a>
+      <a href="#checkout">Checkout</a>
+    </nav>
+
+    <main>
+      <!-- 2. INSTANT ESSENTIALS -->
+      <section id="essentials">
+        <div class="section-eyebrow">Instant Essentials</div>
+        <h2 class="section-title">Wi-Fi &amp; Quick Contacts</h2>
+
+        <div class="wifi-card">
+          <div class="wifi-header">
+            <div class="wifi-icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+            </div>
+            <div>
+              <h3>High-Speed Studio Wi-Fi</h3>
+              <span>NBN Fibre · Strong signal throughout</span>
+            </div>
+          </div>
+
+          <div class="wifi-grid">
+            <div class="wifi-field">
+              <label>Network Name</label>
+              <div class="val" id="wifi-network">ByronStudio_Guest</div>
+            </div>
+            <div class="wifi-field">
+              <label>Password</label>
+              <div class="val" id="wifi-password">SunSaltSurf2026!</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-copy" id="copyWifiBtn" onclick="copyWifiPassword()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Password
+          </button>
+        </div>
+
+        <div class="contact-grid">
+          <a class="btn-contact" href="tel:+61412345678">
+            <span class="c-label">Host (Claire)</span>
+            <span class="c-val">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              0412 345 678
+            </span>
+          </a>
+          <a class="btn-contact emergency" href="tel:000">
+            <span class="c-label">AU Emergency</span>
+            <span class="c-val">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Call 000
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. STEP-BY-STEP ARRIVAL -->
+      <section id="arrival">
+        <div class="section-eyebrow">Smooth Check-In</div>
+        <h2 class="section-title">Step-by-Step Arrival</h2>
+
+        <div class="steps-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Park in the Dedicated Bay</h3>
+              <p>Turn into Pandanus Lane and pull into the left-hand gravel driveway marked <strong>"Studio B"</strong> directly beside the white timber fence.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Open the Key Lockbox</h3>
+              <p>Walk past the frangipani tree to the side deck. The black weatherproof lockbox is mounted at waist height on the timber post.</p>
+              <span class="code-pill">Lockbox Code: 4829</span>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Front Door &amp; Welcome Lights</h3>
+              <p>Turn the brass key to the right and lift the handle gently. The entryway sensor light turns on automatically after sunset. Please place the key back inside the lockbox when you head to the beach.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. APPLIANCE CHEAT SHEETS -->
+      <section id="appliances">
+        <div class="section-eyebrow">No Guesswork</div>
+        <h2 class="section-title">Appliance Cheat Sheets</h2>
+
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="accordion-trigger-left">
+                <span class="accordion-icon">❄️</span>
+                Split-System Aircon &amp; Heating
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <ul>
+                  <li>The white remote sits in the timber holder on the wall next to the bed.</li>
+                  <li>Press <strong>MODE</strong> to select <strong>Cool</strong> (snowflake) or <strong>Heat</strong> (sun).</li>
+                  <li>We recommend <strong>22°C</strong> for quick comfort. Please close the sliding deck door while running.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="accordion-trigger-left">
+                <span class="accordion-icon">🍳</span>
+                Induction Cooktop
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <ul>
+                  <li>Place an induction-safe pan (stored under the oven) on the ring first—it won't heat without a pan.</li>
+                  <li>Hold the <strong>Power</strong> icon for 2 seconds, tap the burner, then use <strong>+ / −</strong> (1–9).</li>
+                  <li>If a tiny key icon appears, hold the <strong>Lock</strong> symbol for 3 seconds to unlock.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="accordion-trigger-left">
+                <span class="accordion-icon">☕</span>
+                Espresso Coffee Machine
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <ul>
+                  <li>Check the water tank at the back is filled above the <strong>MIN</strong> line (filtered tap water is great).</li>
+                  <li>Pop in a complimentary Byron Roasters pod (in the ceramic jar) and close the lever firmly.</li>
+                  <li>Press the left button for a short espresso or the right button for a long black.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="accordion-trigger-left">
+                <span class="accordion-icon">📺</span>
+                Smart TV &amp; Netflix
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <ul>
+                  <li>Use the slim black remote to power on the TV.</li>
+                  <li>Press the <strong>Home</strong> icon and select <strong>Netflix</strong>, <strong>ABC iview</strong>, or <strong>YouTube</strong>.</li>
+                  <li>Our Guest Netflix profile is already signed in—please feel free to sign into your own apps and log out before departure.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CURATED LOCAL PICKS -->
+      <section id="local">
+        <div class="section-eyebrow">Live Like a Local</div>
+        <h2 class="section-title">Curated Byron Picks</h2>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter local recommendations">
+          <button type="button" class="filter-pill active" onclick="filterPicks('all', this)">All</button>
+          <button type="button" class="filter-pill" onclick="filterPicks('Cafés', this)">Cafés</button>
+          <button type="button" class="filter-pill" onclick="filterPicks('Beaches & Walks', this)">Beaches &amp; Walks</button>
+          <button type="button" class="filter-pill" onclick="filterPicks('Groceries', this)">Groceries</button>
+          <button type="button" class="filter-pill" onclick="filterPicks('Takeaway', this)">Takeaway</button>
+        </div>
+
+        <div class="picks-list" id="picksList">
+          <div class="pick-card" data-category="Cafés">
+            <div>
+              <div class="pick-cat">Cafés</div>
+              <h3>Suffolk Park Bakery</h3>
+              <p>Go before 9 AM for warm sourdough croissants and flat whites—our daily morning ritual.</p>
+            </div>
+            <span class="pick-distance">4 min walk</span>
+          </div>
+
+          <div class="pick-card" data-category="Cafés">
+            <div>
+              <div class="pick-cat">Cafés</div>
+              <h3>The Farm Byron Bay</h3>
+              <p>Open-air brunch spot with farm-grown produce, coffee, and walking trails past the paddocks.</p>
+            </div>
+            <span class="pick-distance">12 min drive</span>
+          </div>
+
+          <div class="pick-card" data-category="Beaches & Walks">
+            <div>
+              <div class="pick-cat">Beaches &amp; Walks</div>
+              <h3>Tallow Beach (Track 4)</h3>
+              <p>Wide, quiet stretch of sand with far fewer crowds than Main Beach. Ideal for sunrise walks.</p>
+            </div>
+            <span class="pick-distance">6 min walk</span>
+          </div>
+
+          <div class="pick-card" data-category="Beaches & Walks">
+            <div>
+              <div class="pick-cat">Beaches &amp; Walks</div>
+              <h3>Cape Byron Lighthouse Track</h3>
+              <p>Classic 3.7 km coastal loop with ocean cliffs, whales in winter, and sweeping bay views.</p>
+            </div>
+            <span class="pick-distance">10 min drive</span>
+          </div>
+
+          <div class="pick-card" data-category="Groceries">
+            <div>
+              <div class="pick-cat">Groceries</div>
+              <h3>Baz &amp; Shaz Organic Market</h3>
+              <p>Local fruit, fresh eggs, kombucha, and easy dinner staples just around the corner.</p>
+            </div>
+            <span class="pick-distance">3 min drive</span>
+          </div>
+
+          <div class="pick-card" data-category="Takeaway">
+            <div>
+              <div class="pick-cat">Takeaway</div>
+              <h3>Pizzaria Italia Suffolk</h3>
+              <p>Wood-fired sourdough pizzas and fresh rocket salad—perfect for a sunset night on the deck.</p>
+            </div>
+            <span class="pick-distance">5 min walk</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. HOUSE RULES & CHECKOUT CHECKLIST -->
+      <section id="checkout">
+        <div class="section-eyebrow">Before You Go</div>
+        <h2 class="section-title">House Rules &amp; Checkout</h2>
+
+        <div class="rules-box">
+          <strong>Simple House Rules</strong>
+          Quiet hours are 10:00 PM – 7:00 AM · No smoking indoors · Please rinse sandy feet at the outdoor shower before coming inside.
+        </div>
+
+        <div class="checklist-progress">
+          <span>Checkout Checklist</span>
+          <span id="checklistCount">0 / 4 completed</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+
+        <div class="checklist" id="checklist">
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist(this)" />
+            <span class="check-text">Take general waste (red bin) &amp; recycling (yellow bin) to the driveway alcove</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist(this)" />
+            <span class="check-text">Switch off the air conditioning, ceiling fan, and deck lights</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist(this)" />
+            <span class="check-text">Close and lock the sliding deck door and front entry door</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" onchange="updateChecklist(this)" />
+            <span class="check-text">Return the studio key safely inside the lockbox (Code: 4829)</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn-qr-footer" onclick="openQrModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v3"></path>
+          </svg>
+          View Printable Table-Tent QR Card
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      Have a wonderful stay at <strong>Byron Bay Coastal Studio</strong>.<br />
+      Safe travels from Claire &amp; Sam.
+    </footer>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Wi-Fi password copied!</div>
+
+  <!-- 7. PRINTABLE QR CARD MODAL -->
+  <div class="modal-backdrop" id="qrModal" onclick="handleModalBackdrop(event)" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-actions-top">
+        <span>Table-Tent Preview</span>
+        <button type="button" class="btn-close-modal" onclick="closeQrModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="qr-card-frame">
+        <div class="qr-eyebrow">Welcome Home</div>
+        <h3 class="qr-title">Byron Bay Coastal Studio</h3>
+        <p class="qr-sub">Scan for arrival info, appliance tips &amp; local favourites</p>
+
+        <!-- Clean inline SVG QR graphic (zero external dependencies) -->
+        <div class="qr-svg-wrap" aria-label="Digital Guide QR Code">
+          <svg width="150" height="150" viewBox="0 0 29 29" fill="#14283e" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top-left finder -->
+            <path d="M1 1h7v7H1V1zm1 1v5h5V2H2zm1 1h3v3H3V3z"/>
+            <!-- Top-right finder -->
+            <path d="M21 1h7v7h-7V1zm1 1v5h5V2h-5zm1 1h3v3h-3V3z"/>
+            <!-- Bottom-left finder -->
+            <path d="M1 21h7v7H1v-7zm1 1v5h5v-5H2zm1 1h3v3H3v-3z"/>
+            <!-- Timing & data modules -->
+            <rect x="10" y="2" width="2" height="2"/>
+            <rect x="14" y="1" width="1" height="3"/>
+            <rect x="17" y="2" width="2" height="1"/>
+            <rect x="10" y="6" width="3" height="1"/>
+            <rect x="15" y="5" width="2" height="2"/>
+            <rect x="18" y="6" width="1" height="3"/>
+            <rect x="2" y="10" width="2" height="2"/>
+            <rect x="6" y="10" width="3" height="1"/>
+            <rect x="11" y="9" width="2" height="3"/>
+            <rect x="15" y="10" width="3" height="2"/>
+            <rect x="20" y="10" width="2" height="2"/>
+            <rect x="24" y="10" width="3" height="1"/>
+            <rect x="1" y="14" width="3" height="1"/>
+            <rect x="5" y="13" width="2" height="3"/>
+            <rect x="9" y="14" width="3" height="2"/>
+            <rect x="13" y="13" width="2" height="2"/>
+            <rect x="17" y="14" width="2" height="3"/>
+            <rect x="21" y="14" width="3" height="2"/>
+            <rect x="26" y="13" width="2" height="3"/>
+            <rect x="2" y="17" width="2" height="2"/>
+            <rect x="6" y="18" width="3" height="1"/>
+            <rect x="10" y="17" width="2" height="3"/>
+            <rect x="14" y="17" width="3" height="2"/>
+            <rect x="20" y="18" width="2" height="2"/>
+            <rect x="24" y="17" width="2" height="3"/>
+            <rect x="10" y="22" width="2" height="2"/>
+            <rect x="14" y="21" width="2" height="3"/>
+            <rect x="18" y="22" width="3" height="2"/>
+            <rect x="23" y="22" width="2" height="2"/>
+            <rect x="26" y="21" width="2" height="3"/>
+            <rect x="11" y="26" width="3" height="2"/>
+            <rect x="16" y="25" width="2" height="3"/>
+            <rect x="20" y="26" width="3" height="2"/>
+            <rect x="25" y="26" width="3" height="2"/>
+          </svg>
+        </div>
+
+        <div class="qr-wifi-box">
+          <div><span>Wi-Fi:</span> <strong>ByronStudio_Guest</strong></div>
+          <div><span>Password:</span> <strong>SunSaltSurf2026!</strong></div>
+        </div>
+        <div class="qr-foot-note">Check-out is at 10:00 AM · No app download required</div>
+      </div>
+
+      <button type="button" class="modal-btn-print" onclick="window.print()">
+        Print Card
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Copy Wi-Fi password using execCommand fallback for reliable iFrame support
+     */
+    function copyWifiPassword() {
+      const passwordText = document.getElementById("wifi-password").textContent.trim();
+      const btn = document.getElementById("copyWifiBtn");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = passwordText;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("Wi-Fi password copied!");
+        btn.innerHTML = "✓ Password Copied";
+        setTimeout(() => {
+          btn.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Password
+          `;
+        }, 2000);
+      } catch (err) {
+        showToast("Could not copy automatically. Please select manually.");
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * Display toast notification
+     */
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    /**
+     * Toggle appliance accordion panels smoothly
+     */
+    function toggleAccordion(trigger) {
+      const item = trigger.closest(".accordion-item");
+      const content = item.querySelector(".accordion-content");
+      const isOpen = item.classList.contains("open");
+
+      // Close other open panels for a clean mobile view
+      document.querySelectorAll(".accordion-item.open").forEach((openItem) => {
+        if (openItem !== item) {
+          openItem.classList.remove("open");
+          openItem.querySelector(".accordion-content").style.maxHeight = null;
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove("open");
+        content.style.maxHeight = null;
+      } else {
+        item.classList.add("open");
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    }
+
+    /**
+     * Filter local Byron Bay picks by category
+     */
+    function filterPicks(category, buttonEl) {
+      document.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.classList.remove("active");
+      });
+      buttonEl.classList.add("active");
+
+      document.querySelectorAll("#picksList .pick-card").forEach((card) => {
+        const cardCat = card.getAttribute("data-category");
+        if (category === "all" || cardCat === category) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    /**
+     * Update checkout checklist progress bar and item styling
+     */
+    function updateChecklist(checkbox) {
+      const label = checkbox.closest(".check-item");
+      if (checkbox.checked) {
+        label.classList.add("checked");
+      } else {
+        label.classList.remove("checked");
+      }
+
+      const all = document.querySelectorAll('#checklist input[type="checkbox"]');
+      const checked = document.querySelectorAll('#checklist input[type="checkbox"]:checked');
+      const percent = (checked.length / all.length) * 100;
+
+      document.getElementById("checklistCount").textContent = `${checked.length} / ${all.length} completed`;
+      document.getElementById("progressFill").style.width = percent + "%";
+
+      if (checked.length === all.length) {
+        showToast("All done! Safe travels home.");
+      }
+    }
+
+    /**
+     * Printable QR Card modal controls
+     */
+    function openQrModal() {
+      const modal = document.getElementById("qrModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById("qrModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    function handleModalBackdrop(event) {
+      if (event.target.id === "qrModal") {
+        closeQrModal();
+      }
+    }
+
+    // Close modal on Escape key
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeQrModal();
+      }
+    });
+  </script>
+</body>
+</html>
